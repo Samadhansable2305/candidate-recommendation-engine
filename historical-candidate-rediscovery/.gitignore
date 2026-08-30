@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Candidate and job-description files
+/data/resumes/*
+/data/jds/*
+!/data/resumes/.gitkeep
+!/data/jds/.gitkeep
