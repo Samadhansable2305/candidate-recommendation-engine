@@ -54,7 +54,19 @@ def main():
         print(f"--- CHUNK {i+1} ---")
         print(f"Source file: {chunks[i].metadata.get('source')}")
         print(f"Content:\n{chunks[i].page_content}")
+        
+        # Token count approximation (Session 2 Requirement)
+        # 1 token is roughly 4 characters in English
+        token_count = len(chunks[i].page_content) // 4
+        print(f"--> Estimated Token Count for this chunk: {token_count} tokens")
         print("-" * 50 + "\n")
+        
+    print("OBSERVATIONS & CONTEXT LIMITS:")
+    print("1. Context Window Limits: LLMs (like Llama 3) have maximum context windows (e.g., 8k tokens).")
+    print("   If a full 10-page resume + JD exceeds this limit, the LLM truncates the text.")
+    print("2. Chunking is Necessary: As proven above, we chunked the raw text to ensure each piece")
+    print("   is only ~250 tokens (1000 characters), which safely fits into the context limit.")
+    print("3. Retrieval Latency: Smaller chunks mean faster processing and cheaper API costs during RAG.")
 
 if __name__ == "__main__":
     main()
